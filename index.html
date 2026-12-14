@@ -1,60 +1,108 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yaorui Ding · University of Washington</title>
-  <meta name="description" content="Yaorui Ding is a master's student at the University of Washington working on AI agents, synthetic training data, and evaluation.">
-  <meta name="color-scheme" content="light">
+  <meta name="description" content="Yaorui Ding is a master's student at the University of Washington studying self-improving agentic systems. Seeking Ph.D. opportunities starting in Fall 2027.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yaorui Ding · University of Washington">
+  <meta property="og:description" content="Self-improving agentic systems, environment synthesis, and AI evaluation. Seeking Ph.D. opportunities for Fall 2027.">
+  <meta property="og:url" content="https://darian253.github.io/">
+  <meta property="og:image" content="https://darian253.github.io/portrait.jpg">
+  <link rel="canonical" href="https://darian253.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root{--ink:#182536;--muted:#586779;--accent:#12665f;--line:#dfe6eb;--paper:#fff;--wash:#f5f8fa}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.7}
-    a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #54a59a;outline-offset:4px;border-radius:2px}
-    .wrap{max-width:860px;margin:auto;padding:0 32px}.top{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;font-size:15px}.brand{font-weight:650;letter-spacing:.01em;color:var(--ink);text-decoration:none}.nav-links{display:flex;gap:24px}.nav-links a{color:var(--muted);text-decoration:none}.nav-links a:hover{color:var(--accent)}
-    header{padding:65px 0 36px}.eyebrow{color:var(--accent);font-size:14px;font-weight:650;letter-spacing:.07em;text-transform:uppercase}h1{font-size:clamp(36px,7vw,50px);line-height:1.16;letter-spacing:-.04em;margin:12px 0 14px;font-weight:700}.role{font-size:19px;color:var(--muted);margin:0}.socials{display:flex;gap:22px;margin-top:22px;font-size:15px}p{margin:0 0 16px}.intro{max-width:760px}
-    section{padding:32px 0;border-top:1px solid var(--line);scroll-margin-top:20px}h2{font-size:23px;letter-spacing:-.025em;line-height:1.35;margin:0 0 22px}h3{font-size:18px;line-height:1.5;margin:0 0 8px;font-weight:650}.paper{padding:22px 24px;background:var(--wash);border:1px solid var(--line);border-radius:8px;margin-bottom:16px}.paper:last-child{margin-bottom:0}.paper p{color:var(--muted);font-size:16px;margin-bottom:12px}.meta{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--muted)}.entry{margin-bottom:22px}.entry:last-child{margin-bottom:0}.entry h3{margin:0}.entry p{font-size:16px;color:var(--muted);margin:3px 0}.time{font-size:14px;color:var(--muted)}
-    footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:26px 0 40px;margin-top:12px}
-    @media(max-width:540px){.wrap{padding:0 22px}nav{padding:18px 0;align-items:flex-start}.nav-links{gap:14px;font-size:14px}header{padding-top:42px}.paper{padding:18px}.role{font-size:17px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @font-face{font-family:Geist;src:url('geist.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+    @font-face{font-family:Fraunces;src:url('fraunces.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+    @font-face{font-family:Fraunces;src:url('fraunces-italic.woff2') format('woff2');font-style:italic;font-weight:100 900;font-display:swap}
+    :root{color-scheme:light;--bg:#faf8f5;--ink:#2b2825;--text:#3a3632;--muted:#766e65;--line:#ded8d0;--rule:#aaa198;--accent:#864932;--figure:#fff;--serif:Fraunces,Georgia,serif;--sans:Geist,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+    :root[data-theme=dark]{color-scheme:dark;--bg:#1d1b18;--ink:#eee8df;--text:#d7d0c5;--muted:#aaa092;--line:#3e3932;--rule:#756b5f;--accent:#e2b08f;--figure:#e6e0d7}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:32px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.75 var(--sans);-webkit-font-smoothing:antialiased}::selection{background:#86493228}
+    a{color:inherit;text-decoration:none;text-underline-offset:4px;transition:color .16s}a:hover{color:var(--accent)}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:2px}p,h1,h2,h3,figure{margin:0}img{display:block;max-width:100%;height:auto}button{font:inherit;color:inherit}strong{font-weight:570;color:var(--ink)}
+    .shell{width:min(864px,calc(100% - 64px));margin-inline:auto}.skip{position:absolute;left:24px;top:-80px;background:var(--bg);padding:8px 12px;z-index:2}.skip:focus{top:12px}
+    .site-header{display:flex;justify-content:flex-end;align-items:center;gap:26px;padding-top:17px;min-height:48px}nav{display:flex;gap:25px;align-items:center;font-size:14px;color:var(--muted)}nav a{padding:4px 0}nav .active{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:8px}
+    .theme-toggle{width:28px;height:30px;display:grid;place-items:center;border:0;background:transparent;padding:4px;cursor:pointer;color:var(--muted)}.theme-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.sun{display:none}[data-theme=dark] .moon{display:none}[data-theme=dark] .sun{display:block}
+    .hero{padding-top:73px;display:grid;grid-template-columns:minmax(0,1fr) 196px;column-gap:64px;align-items:start}.identity{grid-column:1;grid-row:1}.display-name{font:400 42px/1.15 var(--serif);letter-spacing:-1.4px;color:var(--ink)}.display-name em{font-weight:400}.role{margin-top:18px;font-size:14px;color:var(--muted)}.profile-links{display:flex;flex-wrap:wrap;gap:8px 23px;margin-top:4px;font-size:14px;font-weight:520;color:var(--ink)}.profile-links a:hover{text-decoration:underline}
+    .portrait{grid-column:2;grid-row:1 / span 2;margin-top:6px;overflow:hidden;border-radius:4px;background:#fff}.portrait img{width:196px;aspect-ratio:4/5;object-fit:cover;object-position:50% 46%}
+    .intro{grid-column:1;grid-row:2;margin-top:32px}.intro p+p{margin-top:16px}.prose-link{text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px}.prose-link:hover{text-decoration-color:var(--accent)}.question{font-style:italic}.opportunity{color:var(--accent);font-weight:500;margin-top:22px!important}
+    .research{margin-top:66px}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-bottom:1px solid var(--rule);padding-bottom:11px}.section-head h2{font:450 23px/1.3 var(--serif);letter-spacing:-.2px;color:var(--ink)}.section-note{color:var(--muted);font-size:12px}
+    .paper{display:grid;grid-template-columns:minmax(0,1fr) 220px;column-gap:40px;padding:25px 0 27px}.paper+.paper{border-top:1px solid var(--line)}.paper-meta{font-size:12px;color:var(--muted);margin-bottom:5px;letter-spacing:.01em}.paper h3{font-size:16px;font-weight:560;line-height:1.5;letter-spacing:-.12px;color:var(--ink)}.authors{font-size:12.5px;line-height:1.65;color:var(--muted);margin-top:7px}.paper-description{margin-top:11px;font-size:14px;line-height:1.75}.paper-links{display:flex;flex-wrap:wrap;gap:20px;font-size:13px;margin-top:11px;font-weight:480}.external{font-size:11px;margin-left:3px;color:var(--muted)}.paper-links a:hover{text-decoration:underline}.paper-figure{align-self:center;padding:10px;background:var(--figure);border:1px solid var(--line);border-radius:4px;transition:border-color .16s}.paper-figure:hover{border-color:var(--rule)}.paper-figure img{width:100%;height:auto}
+    .site-footer{display:flex;justify-content:space-between;gap:24px;align-items:center;border-top:1px solid var(--line);margin-top:42px;padding-top:20px;padding-bottom:34px;color:var(--muted);font-size:12px}.back-top{white-space:nowrap}.back-top span{margin-left:7px}
+    @media(min-width:761px){.intro{grid-column:1/-1;max-width:604px;padding-right:0}.intro>p:first-child{max-width:565px}}
+    @media(max-width:760px){.hero{padding-top:45px;grid-template-columns:minmax(0,1fr) 140px;column-gap:30px}.display-name{font-size:38px}.portrait{grid-row:1}.portrait img{width:140px}.intro{grid-column:1/-1;grid-row:2;margin-top:28px}.research{margin-top:48px}.paper{grid-template-columns:minmax(0,1fr) 180px;gap:24px}.site-footer{margin-top:30px}}
+    @media(max-width:540px){.shell{width:calc(100% - 40px)}.site-header{padding-top:14px;gap:20px}nav{gap:24px;font-size:13px}.hero{padding-top:40px;grid-template-columns:minmax(0,1fr) 104px;column-gap:20px}.display-name{font-size:32px;letter-spacing:-1px}.role{font-size:12px;line-height:1.65;margin-top:14px;max-width:180px}.role .separator{display:none}.role .school{display:block}.profile-links{gap:5px 17px;font-size:12px;margin-top:12px;max-width:220px}.portrait img{width:104px;aspect-ratio:4/5}.intro{font-size:14px;line-height:1.8;margin-top:26px}.section-head h2{font-size:22px}.section-note{font-size:11px}.paper{display:block;padding-block:22px}.paper h3{font-size:15px}.paper-description{font-size:13.5px}.paper-figure{display:block;max-width:100%;margin-top:18px;padding:12px}.paper-figure img{max-height:155px;object-fit:contain}.site-footer{font-size:11px;gap:12px}.updated{display:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+    @media print{.site-header,.back-top{display:none}.hero{padding-top:20px}.shell{width:100%}.research{margin-top:36px}.paper{break-inside:avoid}body{background:white;color:#222}.site-footer{margin-top:20px}}
   </style>
+  <script>
+    try{const theme=localStorage.getItem('yaorui-theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme}catch{}
+  </script>
 </head>
 <body>
-  <div class="top"><div class="wrap"><nav aria-label="Main navigation"><a class="brand" href="#">Yaorui Ding</a><div class="nav-links"><a href="#research">Research</a><a href="#education">Education</a><a href="#teaching">Teaching</a></div></nav></div></div>
-  <main class="wrap">
-    <header>
-      <div class="eyebrow">University of Washington</div>
-      <h1>Yaorui Ding</h1>
-      <p class="role">Master's student · Electrical and Computer Engineering</p>
-      <div class="socials"><a href="https://github.com/Darian253">GitHub</a><a href="https://www.linkedin.com/in/yaorui-ding-202a31374/">LinkedIn</a></div>
-    </header>
-    <div class="intro">
-      <p>I am a master's student in Electrical and Computer Engineering at the University of Washington, working in the Network Security Lab with Professor Radha Poovendran.</p>
-      <p>My research focuses on improving and evaluating AI agents through synthetic training data, interaction, and feedback. My current work involves synthesizing environments for game development and studying how components of agentic systems can coevolve.</p>
-    </div>
-    <section id="research">
-      <h2>Selected research</h2>
-      <article class="paper">
-        <h3>WebUniverse: Scaling Verified Training Data for Agentic Web Development</h3>
-        <p>We developed a scalable pipeline for generating reusable task environments and verified training trajectories for web-development agents.</p>
-        <div class="meta"><span>Preprint · 2026</span><a href="https://arxiv.org/abs/2610.33149" aria-label="Read the WebUniverse paper">Paper</a></div>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header class="site-header shell">
+    <nav aria-label="Main navigation">
+      <a class="active" href="#about">About</a>
+      <a href="#research">Publications</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Change color theme">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.1A8.5 8.5 0 0 1 9.9 3.8a8.5 8.5 0 1 0 10.3 10.3Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+    </button>
+  </header>
+  <main class="shell" id="main-content">
+    <section class="hero" id="about" aria-labelledby="profile-name">
+      <div class="identity">
+        <h1 class="display-name" id="profile-name">Yaorui <em>Ding</em></h1>
+        <p class="role">M.S. Student <span class="separator">·</span> <span class="school">University of Washington</span></p>
+        <div class="profile-links" aria-label="Profile links">
+          <a href="mailto:dingyaorui@gmail.com">Email</a>
+          <a href="https://github.com/Darian253">GitHub</a>
+          <a href="https://www.linkedin.com/in/yaorui-ding-202a31374/">LinkedIn</a>
+            </div>
+      </div>
+      <figure class="portrait"><img src="portrait.jpg" width="1024" height="1024" alt="Portrait of Yaorui Ding" fetchpriority="high"></figure>
+      <div class="intro">
+        <p>I am a master's student in Electrical and Computer Engineering at the <a class="prose-link" href="https://www.washington.edu/">University of Washington</a>, working in the <a class="prose-link" href="https://labs.ece.uw.edu/nsl/">Network Security Lab</a> with Professor <a class="prose-link" href="https://people.ece.uw.edu/radha/">Radha Poovendran</a>.</p>
+        <p>I study how agentic systems can continually improve with minimal human intervention. My current work involves synthesizing environments and exploring how components of agentic systems can coevolve. I ask: <span class="question">Can AI reliably evaluate itself and use that feedback for self-improvement?</span></p>
+        <p class="opportunity">I am seeking Ph.D. opportunities starting in Fall 2027.</p>
+      </div>
+    </section>
+    <section class="research" id="research" aria-labelledby="research-title">
+      <div class="section-head"><h2 id="research-title">Selected publications</h2></div>
+      <article class="paper" id="webuniverse">
+        <div>
+          <p class="paper-meta">2026 · Preprint</p>
+          <h3><a href="https://webuniverse-nsl.github.io/">WebUniverse: Scaling Verified Training Data for Agentic Web Development</a></h3>
+          <p class="authors"><strong>Yaorui Ding</strong>, Fengqing Jiang, Yichen Feng, Yuetai Li, Zhangchen Xu, Kaiyuan Zheng, Xuanyu Lu, Bhaskar Ramasubramanian, Basel Alomair, Luyao Niu, Radha Poovendran</p>
+          <p class="paper-description">A scalable pipeline for building reusable web-development environments and verified agent trajectories. We release 15K environments and trajectories; fine-tuning Qwen3.5-35B-A3B improves WebGen-Bench accuracy from 34.5% to 63.9%.</p>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2610.33149">Paper<span class="external" aria-hidden="true">↗</span></a><a href="https://webuniverse-nsl.github.io/">Project<span class="external" aria-hidden="true">↗</span></a></div>
+        </div>
+        <a class="paper-figure" href="https://webuniverse-nsl.github.io/" aria-label="WebUniverse project overview"><img src="webuniverse.svg" width="800" height="365" alt="WebUniverse pipeline: construct tasks, collect agent trajectories, and verify solutions." loading="lazy"></a>
       </article>
-      <article class="paper">
-        <h3>TAPDreamer: Transferable Adversarial Patches for World Action Models</h3>
-        <p>We study the robustness of world action models using transferable adversarial patches.</p>
-        <div class="meta"><span>Preprint · 2026</span><a href="https://arxiv.org/abs/2610.06814" aria-label="Read the TAPDreamer paper">Paper</a></div>
+      <article class="paper" id="tapdreamer">
+        <div>
+          <p class="paper-meta">2026 · Preprint</p>
+          <h3><a href="https://tapdreamer.github.io/">TAPDreamer: Transferable Adversarial Patches for World Action Models</a></h3>
+          <p class="authors">Xuanyu Lu, Fengqing Jiang, Kaiyuan Zheng, Yichen Feng, <strong>Yaorui Ding</strong>, Yuetai Li, Zhen Xiang, Bhaskar Ramasubramanian, Basel Alomair, Luyao Niu, Radha Poovendran</p>
+          <p class="paper-description">We study the robustness of world action models through adversarial patches that transfer across models and manipulation tasks, with evaluations in simulation and on a physical robot.</p>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2610.06814">Paper<span class="external" aria-hidden="true">↗</span></a><a href="https://tapdreamer.github.io/">Project<span class="external" aria-hidden="true">↗</span></a></div>
+        </div>
+        <a class="paper-figure" href="https://tapdreamer.github.io/" aria-label="TAPDreamer project overview"><img src="tapdreamer.svg" width="1188" height="522" alt="TAPDreamer transfers an adversarial patch across world action models and robotic manipulation tasks." loading="lazy"></a>
       </article>
     </section>
-    <section id="education">
-      <h2>Education</h2>
-      <div class="entry"><h3>University of Washington</h3><p>M.S. in Electrical and Computer Engineering</p><span class="time">2025–2027 (expected)</span></div>
-      <div class="entry"><h3>UESTC &amp; University of Glasgow</h3><p>Dual bachelor's degrees in engineering, UESTC–Glasgow joint programme</p><span class="time">2021–2025</span></div>
-    </section>
-    <section id="teaching">
-      <h2>Teaching</h2>
-      <div class="entry"><h3>Grader · Agentic AI Deep Dive</h3><p>University of Washington · Lead lab sessions and hold office hours.</p><span class="time">September 2026–present</span></div>
-      <div class="entry"><h3>Teaching Assistant · Glasgow College, UESTC</h3><p>Guided laboratory sessions, delivered tutorials, and prepared laboratory handouts.</p><span class="time">September 2024–June 2025</span></div>
-    </section>
-    <footer>© 2026 Yaorui Ding</footer>
   </main>
+  <footer class="site-footer shell"><p>© 2026 Yaorui Ding<span class="updated"> · Updated December 2026</span></p><a class="back-top" href="#about">Back to top<span aria-hidden="true">↑</span></a></footer>
+  <script>
+    const toggle=document.querySelector('.theme-toggle');
+    function updateThemeButton(){const dark=document.documentElement.dataset.theme==='dark';toggle.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');toggle.setAttribute('aria-pressed',String(dark));document.querySelector('meta[name="theme-color"]').content=dark?'#1d1b18':'#faf8f5'}
+    updateThemeButton();
+    toggle.addEventListener('click',()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('yaorui-theme',document.documentElement.dataset.theme)}catch{}updateThemeButton()});
+  </script>
 </body>
 </html>
